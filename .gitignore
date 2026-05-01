@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+coverage/
+uploads/
+ai-service/data/*.joblib
+ai-service/data/*.pkl
+npm-debug.log*

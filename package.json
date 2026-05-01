@@ -1,0 +1,19 @@
+{
+  "name": "ai-atm-cash-balancer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MERN + FastAPI MVP for balancing ATM cash denominations with forecast-aware recommendations.",
+  "scripts": {
+    "install:all": "npm --prefix client install && npm --prefix server install && python -m pip install -r ai-service/requirements.txt",
+    "install:ml": "python -m pip install -r ai-service/requirements-ml.txt",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\" \"npm run dev:ai\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:ai": "cd ai-service && python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "test": "npm --prefix server test && cd ai-service && python -m pytest tests",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
